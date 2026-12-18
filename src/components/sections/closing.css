@@ -1,0 +1,41 @@
+.closing {
+  padding-top: var(--section);
+}
+.closing__band {
+  background: var(--brand-primary);
+  color: var(--inverse);
+  will-change: clip-path;
+}
+.closing__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-block: clamp(80px, 14vw, 200px);
+}
+.closing__title {
+  font-size: clamp(44px, 8vw, 128px);
+  font-weight: 650;
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+}
+.closing__side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 360px;
+}
+.closing__side p {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.closing__side .btn {
+  align-self: flex-start;
+}
+
+@media (min-width: 1000px) {
+  .closing__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}

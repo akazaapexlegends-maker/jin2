@@ -1,0 +1,127 @@
+.gallery {
+  position: relative;
+  padding-block: var(--section);
+  background: var(--surface);
+}
+
+.gallery__head {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.gallery__note {
+  max-width: 40ch;
+  font-size: 16px;
+}
+
+.gallery__track {
+  display: flex;
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0 var(--gutter) 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 min(78vw, 360px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card__media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--background);
+}
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+.card:hover .card__media img {
+  transform: scale(1.05);
+}
+.card__body {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+.card__index {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+.card__cat {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.card__name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+@media (min-width: 900px) {
+  .gallery__head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .card {
+    flex-basis: clamp(320px, 28vw, 440px);
+  }
+}
+
+/* Faixa fixa com deslocamento horizontal pelo scroll vertical */
+.gallery--pinned {
+  padding-block: 0;
+}
+.gallery--pinned .gallery__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  overflow: clip;
+  padding-top: var(--header);
+}
+.gallery--pinned .gallery__track {
+  width: max-content;
+  overflow: visible;
+  scroll-snap-type: none;
+  margin-top: clamp(32px, 5vh, 56px);
+  padding-right: var(--gutter);
+  will-change: transform;
+}
+.gallery--pinned .card {
+  flex-basis: clamp(280px, min(26vw, 40vh), 420px);
+}
+.gallery__bar {
+  height: 2px;
+  margin-top: clamp(24px, 4vh, 40px);
+  background: var(--divider);
+  overflow: hidden;
+}
+.gallery__bar span {
+  display: block;
+  height: 100%;
+  background: var(--text);
+  transform-origin: left;
+}

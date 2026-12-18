@@ -1,0 +1,131 @@
+.simulation__grid {
+  display: grid;
+  gap: 48px;
+}
+.simulation__cta {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: clamp(20px, 3.2vw, 44px);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+
+.panel__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  align-self: flex-start;
+}
+.panel__tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--t-hover) var(--ease);
+}
+.panel__tab[aria-pressed='true'] {
+  color: var(--inverse);
+}
+.panel__tab:not([aria-pressed='true']):hover {
+  color: var(--text);
+}
+.panel__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--text);
+}
+.panel__tab-label {
+  position: relative;
+}
+
+.panel__total {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.panel__label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.panel__value {
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+
+.panel__bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+}
+.panel__bar span {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 900ms var(--ease);
+}
+
+.panel__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.panel__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-top: 1px solid var(--divider);
+}
+.panel__row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+.panel__row dd {
+  display: inline-flex;
+  gap: 16px;
+  margin: 0;
+  font-weight: 600;
+}
+.panel__pct {
+  color: var(--muted);
+  font-weight: 500;
+}
+.panel__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.panel__note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .simulation__grid {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(48px, 7vw, 120px);
+    align-items: start;
+  }
+  .simulation__head {
+    position: sticky;
+    top: calc(var(--header) + 48px);
+  }
+}
