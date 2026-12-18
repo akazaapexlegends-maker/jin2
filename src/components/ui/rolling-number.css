@@ -1,0 +1,22 @@
+.roll__visual {
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+.roll__window {
+  display: inline-block;
+  height: 1.1em;
+  overflow: clip;
+}
+.roll__column {
+  display: flex;
+  flex-direction: column;
+  transition: transform 720ms var(--ease);
+  will-change: transform;
+}
+.roll__column > span {
+  height: 1.1em;
+}
+.roll__sep {
+  display: inline-block;
+}

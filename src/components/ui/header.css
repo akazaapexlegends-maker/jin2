@@ -1,0 +1,218 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 1;
+  color: var(--text);
+}
+.logo__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--background);
+  padding-top: env(safe-area-inset-top);
+  transition: box-shadow var(--t-ui) var(--ease);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--divider);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-reveal) var(--ease);
+}
+.header.is-scrolled::after {
+  transform: scaleX(1);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header);
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.header__logo .logo__dot {
+  transition: transform var(--t-ui) var(--ease);
+}
+.header__logo:hover .logo__dot {
+  transform: scale(1.25);
+}
+
+.header__nav ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.header__nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--t-hover) var(--ease), background-color var(--t-hover) var(--ease);
+}
+.header__nav a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+.header__nav a[aria-current='true'] {
+  color: var(--text);
+}
+.header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--brand);
+  transform: scale(0);
+  transition: transform var(--t-ui) var(--ease);
+}
+.header__nav a[aria-current='true']::after {
+  transform: scale(1);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header__cta {
+  min-height: 48px;
+  padding-left: 22px;
+  padding-right: 8px;
+  font-size: 15px;
+}
+
+.header__menu-btn {
+  display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  transition: background-color var(--t-hover) var(--ease);
+}
+.header__menu-btn:hover {
+  background: var(--surface);
+}
+
+.header__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--brand);
+  transform-origin: left;
+  z-index: 1;
+}
+
+@media (max-width: 920px) {
+  .header__nav {
+    display: none;
+  }
+  .header__menu-btn {
+    display: grid;
+  }
+}
+.btn.header__cta {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .btn.header__cta {
+    display: none;
+  }
+}
+
+/* Menu móvel */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: max(16px, env(safe-area-inset-top)) var(--gutter) max(24px, env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--background);
+  color: var(--text);
+  flex-direction: column;
+  gap: 32px;
+}
+.menu[open] {
+  display: flex;
+  animation: menu-in var(--t-ui) var(--ease);
+}
+.menu::backdrop {
+  background: transparent;
+}
+.menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+.menu__top .header__menu-btn {
+  display: grid;
+}
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+}
+.menu__list li {
+  border-bottom: 1px solid var(--divider);
+  animation: menu-item 480ms var(--ease) both;
+  animation-delay: calc(var(--i) * 50ms + 80ms);
+}
+.menu__list a {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes menu-item {
+  from { opacity: 0; transform: translateY(16px); }
+}
